@@ -24,6 +24,30 @@
           "value": "如果整除条件成立，对每个正模数 $k$，从第一项起平移 $\\varphi(k)$ 项都会保持余数不变。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence defines the first positive term from a(0) = 1. The period test starts at n = 1, and k = 1 is included with d = 1.",
+        "correspondence": {
+          "conclusion": "For each positive modulus there is a positive divisor of its totient such that translation by that divisor preserves all residues from index one.",
+          "correspondence": "Reindex the recurrence with m = n + 1 and t = j.val + 1. Integer casts to ZMod k express the same congruence as the manuscript.",
+          "definitions": "A000364 gives the secant generating series and the recurrence. The frozen target uses the equivalent integer recurrence and natural-number totient.",
+          "hypotheses": "The integer sequence starts with one and satisfies the recurrence at every positive index. The conjecture applies at every positive modulus.",
+          "reviewer": "site-review-pgPfZCtFts-d5hXreYf35QCmiw3KZDw108gMHWq66vc",
+          "scope": "This is the full positive-modulus conjecture from the May 2023 comment. The formal answer refutes it by a single modulus, 27.",
+          "source_statement": "OEIS A000364 COMMENTS, Peter Bala, 8 May 2023, asks for pure periodicity of the terms from index one modulo k, with a period dividing phi(k)."
+        },
+        "dependencies": "The source data are the OEIS formula and comment. The target uses only Mathlib. The fixed TrureTuring dependency is used by the candidate disproof.",
+        "domains": "Sequence indices, moduli, and period lengths are natural numbers. The sequence takes values in the integers, then reduces into ZMod k.",
+        "evidence": {
+          "audit_sha256": "c184d6dd017539f7cfc3e86959e8832db6637583e249f091dcb56dbffb0db30a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a64d0268e38e348c4341050786b82fdefbd0bd8f19c610855ca45783f05feb2a"
+        },
+        "nonvacuity": "The fixed TrureTuring a_recurrence supplies a sequence satisfying both hypotheses, and a_unique identifies every such sequence with it.",
+        "preparer": "site-publication-760981bfff95c7d646877d7f2a0dbd5be4dead42",
+        "reviewer": "site-review-pgPfZCtFts-d5hXreYf35QCmiw3KZDw108gMHWq66vc",
+        "source_sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0",
+        "target_digest": "25c9d8a73445e64e6e62f752d322f8ee519f65e74157f711839cf0f8d06ee6bc"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "760981bfff95c7d646877d7f2a0dbd5be4dead42",
         "sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25c9d8a73445e64e6e62f752d322f8ee519f65e74157f711839cf0f8d06ee6bc"
     }
   }
