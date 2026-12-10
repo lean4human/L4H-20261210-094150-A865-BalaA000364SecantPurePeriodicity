@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integers $a(n)$ are specified by $\\sum_{n\\ge 0}a(n)x^{2n}/(2n)!=\\sec x$. Equivalently, they are determined by $a(0)=1$ and the recurrence",
+      "id": "sequence-and-initial-value",
+      "lean_fragment": "∀ a : ℕ → ℤ, a 0 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\sum_{j=1}^{n}(-1)^{j+1}\\binom{2n}{2j}a(n-j)\\qquad(n\\ge 1).",
+      "id": "secant-recurrence",
+      "lean_fragment": "(∀ n : ℕ, a (n + 1) =\n      ∑ j : Fin (n + 1), (-1 : ℤ) ^ (j.val + 2) *\n        (Nat.choose (2 * (n + 1)) (2 * (j.val + 1)) : ℤ) * a (n - j.val)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, is the residue sequence $(a(n)\\bmod k)_{n\\ge 1}$ purely periodic",
+      "id": "positive-moduli",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a positive integer $d$ such that $d\\mid\\varphi(k)$",
+      "id": "positive-period-dividing-totient",
+      "lean_fragment": "∃ d : ℕ, 0 < d ∧ d ∣ Nat.totient k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n+d)\\equiv a(n)\\pmod{k}\\qquad\\text{for every integer }n\\ge 1?",
+      "id": "congruence-from-index-one",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (a (n + d) : ZMod k) = (a n : ZMod k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-760981bfff95c7d646877d7f2a0dbd5be4dead42",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the unique integer sequence by its recurrence and states the universal pure-periodicity claim. A fixed formal refutation applies through modulus 27.",
+      "credit": "Peter Bala proposed the conjecture in OEIS A000364 in May 2023. Roberto Blanco Gómez later recorded the counterexample there and cited his Theorem 2.2. The TrureTuring contributors supply the fixed Lean refutation.",
+      "motivation": "Consider the residues of the Euler secant numbers from index one for each positive modulus. Bala asked if a period starts there and divides the totient.",
+      "statement": "Let $a(n)$ be the Euler secant numbers (OEIS A000364). For every positive integer $k$, is the residue sequence $(a(n)\\bmod k)_{n\\ge 1}$ purely periodic with a positive period dividing Euler’s totient $\\varphi(k)$? In other words, does every $k\\ge 1$ admit a positive integer $d$ such that $d\\mid\\varphi(k)$ and\n$$\na(n+d)\\equiv a(n)\\pmod{k}\\qquad\\text{for every integer }n\\ge 1?\n$$",
+      "title": "Bala’s pure-periodicity conjecture for the Euler secant numbers"
+    },
+    "zh": {
+      "contribution": "冻结目标用整数递推确定唯一的数列，并保留关于正模数的全称纯周期性猜想。已固定的 Lean 否证通过模 27 的特化适用。",
+      "credit": "Peter Bala 于 2023 年 5 月在 OEIS A000364 提出猜想。Roberto Blanco Gómez 后来在同一条目给出反例并指向其定理 2.2。TrureTuring 贡献者提供固定版本的 Lean 否证。",
+      "motivation": "从第一项起考察欧拉正割数对各个正模数的余数。Bala 问这些余数能否从第一项起按一个整除欧拉函数值的正周期重复。",
+      "statement": "设 $a(n)$ 为欧拉正割数（OEIS A000364）。对每个正整数 $k$，余数数列 $(a(n)\\bmod k)_{n\\ge 1}$ 是否都是纯周期数列，且有一个整除欧拉函数值 $\\varphi(k)$ 的正周期？也就是说，对每个 $k\\ge 1$，是否存在正整数 $d$，使得 $d\\mid\\varphi(k)$，并且\n$$\na(n+d)\\equiv a(n)\\pmod{k}\\qquad\\text{对所有整数 }n\\ge 1\\text{ 成立}?\n$$",
+      "title": "Bala 关于欧拉正割数纯周期性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094150-A865-BalaA000364SecantPurePeriodicity",
+  "review_scope": {
+    "boundary_cases": "The recurrence defines the first positive term from a(0) = 1. The period test starts at n = 1, and k = 1 is included with d = 1.",
+    "correspondence": {
+      "conclusion": "For each positive modulus there is a positive divisor of its totient such that translation by that divisor preserves all residues from index one.",
+      "correspondence": "Reindex the recurrence with m = n + 1 and t = j.val + 1. Integer casts to ZMod k express the same congruence as the manuscript.",
+      "definitions": "A000364 gives the secant generating series and the recurrence. The frozen target uses the equivalent integer recurrence and natural-number totient.",
+      "hypotheses": "The integer sequence starts with one and satisfies the recurrence at every positive index. The conjecture applies at every positive modulus.",
+      "reviewer": "site-review-pgPfZCtFts-d5hXreYf35QCmiw3KZDw108gMHWq66vc",
+      "scope": "This is the full positive-modulus conjecture from the May 2023 comment. The formal answer refutes it by a single modulus, 27.",
+      "source_statement": "OEIS A000364 COMMENTS, Peter Bala, 8 May 2023, asks for pure periodicity of the terms from index one modulo k, with a period dividing phi(k)."
+    },
+    "dependencies": "The source data are the OEIS formula and comment. The target uses only Mathlib. The fixed TrureTuring dependency is used by the candidate disproof.",
+    "domains": "Sequence indices, moduli, and period lengths are natural numbers. The sequence takes values in the integers, then reduces into ZMod k.",
+    "nonvacuity": "The fixed TrureTuring a_recurrence supplies a sequence satisfying both hypotheses, and a_unique identifies every such sequence with it.",
+    "preparer": "site-publication-760981bfff95c7d646877d7f2a0dbd5be4dead42",
+    "reviewer": "site-review-pgPfZCtFts-d5hXreYf35QCmiw3KZDw108gMHWq66vc",
+    "source_sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0",
+    "target_digest": "25c9d8a73445e64e6e62f752d322f8ee519f65e74157f711839cf0f8d06ee6bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A000364, COMMENTS, Peter Bala’s entry of 8 May 2023 beginning “Conjecture: taking the sequence [a(n) : n >= 1] modulo an integer k”.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in OEIS A000364 on 8 May 2023. Roberto Blanco Gómez recorded the modulus-27 counterexample in the 25 November 2026 comment, which cites Theorem 2.2 of his 2026 paper. The cited TrureTuring theorem formalizes the failure at modulus 27 and thereby refutes the universal conjecture.",
+    "revision": "760981bfff95c7d646877d7f2a0dbd5be4dead42",
+    "sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0"
+  },
+  "source_digest": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0",
+  "sources": {
+    "README.md": {
+      "sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℤ, a 0 = 1 →\n    (∀ n : ℕ, a (n + 1) =\n      ∑ j : Fin (n + 1), (-1 : ℤ) ^ (j.val + 2) *\n        (Nat.choose (2 * (n + 1)) (2 * (j.val + 1)) : ℤ) * a (n - j.val)) →\n    ∀ k : ℕ, 0 < k →\n      ∃ d : ℕ, 0 < d ∧ d ∣ Nat.totient k ∧\n        ∀ n : ℕ, 1 ≤ n → (a (n + d) : ZMod k) = (a n : ZMod k)\n",
+    "state": "preparing",
+    "target_digest": "25c9d8a73445e64e6e62f752d322f8ee519f65e74157f711839cf0f8d06ee6bc"
+  },
+  "target_id": "proposition"
+}

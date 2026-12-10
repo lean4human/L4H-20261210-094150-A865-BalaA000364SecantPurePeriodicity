@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence definition starts at index zero, and the separate period condition begins at index one.",
+      "clause": "sequence-and-initial-value",
+      "conclusion": "The period assertion applies to the uniquely specified Euler secant sequence for each admitted modulus.",
+      "definitions": "The even-power exponential generating series uses coefficients a(n)/(2n)!, and the secant series has constant coefficient one.",
+      "dependencies": "The target uses the recurrence from OEIS A000364. The identity of its series with secant follows by multiplying by the cosine series and comparing even coefficients.",
+      "hypotheses": "The equation a 0 = 1 fixes the initial integer coefficient and is paired with the successor recurrence to specify A000364.",
+      "nonvacuity": "The fixed upstream integer sequence satisfies the base value and recurrence by a_recurrence. Its uniqueness is recorded in a_unique.",
+      "quantifiers": "Lean quantifies over natural-indexed integer sequences subject to the initial value and recurrence, both imposed before any modulus is chosen.",
+      "scope_and_credit": "OEIS A000364 NAME, sequence values, OFFSET, and FORMULA identify the sequence. Peter Bala proposed the periodicity assertion in COMMENTS on 8 May 2023.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the sum uses t = 1 and a(0). At every m ≥ 1 the largest t is m, so the earliest term is a(0) and all subtractions are within bounds.",
+      "clause": "secant-recurrence",
+      "conclusion": "The successor equation determines each coefficient from earlier coefficients and is exactly the reindexed source recurrence.",
+      "definitions": "The Lean exponent j.val + 2 equals t + 1, the binomial coefficient is choose(2m, 2t) cast to integers, and n − j.val equals m − t.",
+      "dependencies": "Ralf Stephan’s FORMULA entry uses i = 0 through m − 1. Substitute i = m − t and use binomial symmetry to obtain the manuscript formula with sign (−1)^(t+1).",
+      "hypotheses": "The initial value is one and the recurrence is required at every positive index, with integer arithmetic on the right-hand side.",
+      "nonvacuity": "The upstream a_recurrence supplies a sequence obeying these equations. Its a_unique shows that these data identify one sequence.",
+      "quantifiers": "The manuscript ranges over target indices m ≥ 1 and summands 1 ≤ t ≤ m. Lean puts m = n + 1 and t = j.val + 1 with j in Fin (n + 1).",
+      "scope_and_credit": "The recurrence belongs to the A000364 sequence data and identifies the object in Bala’s original May 2023 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is included and has totient one. Modulus zero is outside the ordinary totient and residue-sequence setting used here.",
+      "clause": "positive-moduli",
+      "conclusion": "The conjecture asks for a period with the specified properties for every positive modulus, including composite and prime-power moduli.",
+      "definitions": "For each positive k, casting integer terms into ZMod k gives their residue classes with ordinary congruence modulo k.",
+      "dependencies": "Nat.totient and ZMod give the standard arithmetic meanings for positive k. The statement imposes no primality or factorization condition.",
+      "hypotheses": "The positivity condition matches the usual domain of Euler’s totient and the positive-modulus convention confirmed in the later A000364 comment.",
+      "nonvacuity": "The modulus domain includes both the source’s illustrative modulus 21 and the documented counterexample modulus 27.",
+      "quantifiers": "The modulus is universally quantified over natural numbers satisfying 0 < k. The period may depend on the selected modulus.",
+      "scope_and_credit": "Bala’s May 2023 comment states the general modulus claim. Blanco Gómez’s November 2026 comment makes the convention k ≥ 1 explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = 1, the divisibility and positivity conditions allow d = 1, and the residue congruence is automatic.",
+      "clause": "positive-period-dividing-totient",
+      "conclusion": "The existential claim is the presence of a positive period d with d dividing the totient, in the direction asserted by Bala.",
+      "definitions": "The hypotheses 0 < d and d ∣ Nat.totient k express a positive period whose length is a divisor of Euler’s totient.",
+      "dependencies": "The interpretation uses natural-number divisibility and Euler’s totient, with no prescribed choice of d across different moduli.",
+      "hypotheses": "The modulus positivity condition is in force when the period is chosen, and the same d appears in the divisibility and congruence conjuncts.",
+      "nonvacuity": "At k = 27 the divisor condition allows positive candidates. The fixed theorem excludes them by using the forced shift by the totient.",
+      "quantifiers": "For each admitted modulus k, one natural number d is required to work at every index in the conclusion.",
+      "scope_and_credit": "The divisor restriction comes from Bala’s original comment. The fixed TrureTuring declaration negates the modulus-27 instance of this same restriction with the congruence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required instance is n = 1, as in the source’s displayed sequence range. The definition at index zero fixes the sequence.",
+      "clause": "congruence-from-index-one",
+      "conclusion": "The frozen target asserts the requested all-index congruence from index one. Its negation is the direction of the candidate solution.",
+      "definitions": "Equality of the integer casts of a(n+d) and a(n) in ZMod k expresses precisely their congruence modulo positive k.",
+      "dependencies": "Pure periodicity uses the given initial index. The fixed refutation uses repeated shifts by a putative divisor of the totient.",
+      "hypotheses": "The preceding period conditions apply to the same modulus and the same positive d throughout the conclusion.",
+      "nonvacuity": "The first-instance condition has mathematical force. At modulus 27 the fixed declarations give different residues at indices 1 and 19.",
+      "quantifiers": "Each natural index n with 1 ≤ n must satisfy the equality for the same previously chosen d, without any upper bound.",
+      "scope_and_credit": "The all-index claim is Bala’s. Blanco Gómez records the modulus-27 counterexample in OEIS, and the fixed TrureTuring theorem supplies its formal counterpart.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a64d0268e38e348c4341050786b82fdefbd0bd8f19c610855ca45783f05feb2a",
+  "repository": "lean4human/L4H-20261210-094150-A865-BalaA000364SecantPurePeriodicity",
+  "reviewer_operation": "site-review-pgPfZCtFts-d5hXreYf35QCmiw3KZDw108gMHWq66vc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen README statement and definitions with OEIS A000364 NAME, OFFSET, sequence values, FORMULA and Peter Bala’s COMMENTS entry of 8 May 2023. The audit accounts for the integer sequence and its initial value, the equivalent reindexed recurrence, every positive modulus, the existential positive period dividing the totient, and congruence at every index from one. These are exactly the hypotheses and conclusion of the positive conjecture in the frozen target. The later modulus-27 counterexample and its cited formalization support a disproof of that same target.",
+  "source_digest": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0",
+  "target_id": "proposition"
+}
