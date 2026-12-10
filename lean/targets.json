@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094150-A865-BalaA000364SecantPurePeriodicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the Euler secant numbers (OEIS A000364). For every positive integer $k$, is the residue sequence $(a(n)\\bmod k)_{n\\ge 1}$ purely periodic with a positive period dividing Euler’s totient $\\varphi(k)$? In other words, does every $k\\ge 1$ admit a positive integer $d$ such that $d\\mid\\varphi(k)$ and\n$$\na(n+d)\\equiv a(n)\\pmod{k}\\qquad\\text{for every integer }n\\ge 1?\n$$",
+          "title": "Bala’s pure-periodicity conjecture for the Euler secant numbers",
+          "value": "The divisibility condition would make $\\varphi(k)$ a period from the first index for every positive modulus $k$."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为欧拉正割数（OEIS A000364）。对每个正整数 $k$，余数数列 $(a(n)\\bmod k)_{n\\ge 1}$ 是否都是纯周期数列，且有一个整除欧拉函数值 $\\varphi(k)$ 的正周期？也就是说，对每个 $k\\ge 1$，是否存在正整数 $d$，使得 $d\\mid\\varphi(k)$，并且\n$$\na(n+d)\\equiv a(n)\\pmod{k}\\qquad\\text{对所有整数 }n\\ge 1\\text{ 成立}?\n$$",
+          "title": "Bala 关于欧拉正割数纯周期性的猜想",
+          "value": "如果整除条件成立，对每个正模数 $k$，从第一项起平移 $\\varphi(k)$ 项都会保持余数不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A000364, COMMENTS, Peter Bala’s entry of 8 May 2023 beginning “Conjecture: taking the sequence [a(n) : n >= 1] modulo an integer k”.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in OEIS A000364 on 8 May 2023. Roberto Blanco Gómez recorded the modulus-27 counterexample in the 25 November 2026 comment, which cites Theorem 2.2 of his 2026 paper. The cited TrureTuring theorem formalizes the failure at modulus 27 and thereby refutes the universal conjecture.",
+        "revision": "760981bfff95c7d646877d7f2a0dbd5be4dead42",
+        "sha256": "2dc98662d3ae4ab90e6786bcad10300f3778683a7fe8960b8d3891b167251ab0"
+      },
+      "state": "preparing",
+      "target_digest": "25c9d8a73445e64e6e62f752d322f8ee519f65e74157f711839cf0f8d06ee6bc"
+    }
+  }
 }
